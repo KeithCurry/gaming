@@ -101,10 +101,19 @@
   .plat-dot{position:absolute;top:8px;left:8px;width:9px;height:9px;border-radius:50%;z-index:2;}
   .dot-rp{background:var(--rp);} .dot-ps{background:var(--ps);}
   .dot-sw{background:var(--sw);} .dot-sx{background:var(--sx);} .dot-pc{background:var(--pc);}
+  .plat-chip{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:5px;background:rgba(14,15,19,.82);border:1px solid color-mix(in srgb,var(--chip) 55%,transparent);color:color-mix(in srgb,var(--chip) 80%,#fff);font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;line-height:1;backdrop-filter:blur(4px);}
+  .plat-chip svg{width:13px;height:13px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .plat-chip svg .f{fill:currentColor;stroke:none;}
+  .plat-chip.static{position:static;font-size:11px;padding:4px 10px 4px 7px;border-radius:6px;}
+  .plat-chip.icon-only{padding:3px;}
+  .plat-chip.icon-only svg{width:15px;height:15px;}
+  .game-card:focus-visible,.yir-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .done-year{font-size:10px;color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:600;margin-top:2px;}
+  .done-year.dnf{color:var(--fail);}
   .game-info{padding:12px 14px 14px;}
   .game-title{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:14px;letter-spacing:.3px;margin-bottom:5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s ease;}
   .game-card:hover .game-title{color:var(--pcolor,var(--text));}
-  .game-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .game-meta{display:flex;align-items:center;justify-content:space-between;gap:2px 6px;flex-wrap:wrap;}
   .game-genre{font-size:11px;color:var(--text3);flex-shrink:0;}
   .game-score{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--warn);white-space:nowrap;}
   .replay-badge{position:absolute;bottom:8px;right:8px;font-size:9px;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.5px;padding:2px 7px;border-radius:4px;z-index:2;background:rgba(192,132,252,.85);color:#1a0030;}
@@ -218,8 +227,22 @@
   .year-sel option{background:var(--surface2);}
   .yir-count{font-size:13px;color:var(--text3);}
   .yir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:8px;}
-  .yir-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
-  .yir-art{height:80px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface3);}
+  .yir-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s ease,transform .15s ease;}
+  .yir-card:hover{border-color:var(--accent2);transform:translateY(-2px);}
+  .yir-card.dnf{border-color:rgba(248,113,113,.3);}
+  .yir-card.dnf:hover{border-color:var(--fail);}
+  .yir-card.dnf .yir-art img{filter:grayscale(.55) brightness(.85);}
+  .yir-art{height:80px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface3);position:relative;}
+  .yir-art .plat-chip{top:5px;left:5px;}
+  .yir-sub{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px;}
+  .yir-sub-title{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding-left:9px;border-left:3px solid var(--pass);}
+  .yir-sub-title.dnf{border-left-color:var(--fail);color:var(--fail);}
+  .yir-note{font-size:12px;color:var(--text3);margin-top:6px;}
+  .data-card{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .data-card h3{margin-bottom:4px;}
+  .data-card p{font-size:13px;color:var(--text3);}
+  .load-error p{max-width:460px;margin:0 auto 10px;}
+  .load-error .add-btn{margin-top:14px;}
   .yir-art img{width:100%;height:100%;object-fit:cover;}
   .yir-art-emoji{font-size:28px;}
   .yir-info{padding:7px 9px 9px;}
@@ -272,7 +295,9 @@
   .q-search input:focus{outline:none;border-color:var(--accent2);}
   @media(max-width:760px){.q-layout{grid-template-columns:1fr;}.q-side{position:static;}.q-pool-list{max-height:420px;}}
   @media(max-width:700px){
-    .topbar{padding:14px 16px;}.main{padding:18px 16px;}
+    .topbar{padding:14px 16px;flex-wrap:wrap;gap:10px;}.main{padding:18px 16px;}
+    .topbar-right{width:100%;gap:6px;}.tab-btn{flex:1;padding:8px 4px;font-size:13px;white-space:nowrap;}
+    .game-art .plat-chip span{display:none;}.game-art .plat-chip{padding:3px;}
     .stats-row{grid-template-columns:repeat(2,1fr);}
     .game-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
     .form-row{grid-template-columns:1fr;}.dash-grid{grid-template-columns:1fr;}
@@ -340,6 +365,23 @@ const PLATFORMS=[
   {id:'sx',name:'Xbox Series X',short:'Series X',color:'#4ade80'},
   {id:'pc',name:'PC',short:'PC',color:'#a78bfa'},
 ];
+// Simple line icons (not brand logos), one shape per platform so they read at a glance
+const PLAT_ICONS={
+  ps:'<path d="M7 3.5l3 5H4z"/><circle cx="17" cy="6.5" r="3"/><path d="M4.5 14.5l5 5M9.5 14.5l-5 5"/><rect x="14" y="14" width="6" height="6" rx=".5"/>',
+  sx:'<rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="6.5" r="2"/><path d="M10 18h4"/>',
+  sw:'<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 6v12M17 6v12"/><circle class="f" cx="4.6" cy="10" r="1"/><circle class="f" cx="19.4" cy="14" r="1"/>',
+  pc:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  rp:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M6 12h4M8 10v4"/><circle class="f" cx="15.5" cy="12.5" r="1.1"/><circle class="f" cx="18" cy="10.5" r="1.1"/>',
+};
+// mode: 'card' (icon + short name), 'icon' (icon only), 'full' (icon + full name, inline)
+function platChip(id,mode='card'){
+  const p=PLATFORMS.find(p=>p.id===id);
+  const name=p?p.name:id,color=p?p.color:'#5b8dee';
+  const icon=PLAT_ICONS[id]?`<svg viewBox="0 0 24 24" aria-hidden="true">${PLAT_ICONS[id]}</svg>`:'';
+  const label=mode==='icon'?'':`<span>${escH(mode==='full'?name:(p?p.short:id))}</span>`;
+  const cls=mode==='full'?' static':mode==='icon'?' icon-only':'';
+  return`<span class="plat-chip${cls}" style="--chip:${color}" title="${escH(name)}" aria-label="Platform: ${escH(name)}">${icon}${label}</span>`;
+}
 const STATUSES=['Playing','Completed','Did Not Finish','Backlog','Wishlist'];
 const GENRES=['Action','RPG','Adventure','Strategy','Platformer','Shooter','Sports','Racing','Puzzle','Horror','Fighting','Simulation','Other'];
 const GENRE_EMOJI={Action:'⚔️',RPG:'🧙',Adventure:'🏰',Strategy:'♟️',Platformer:'🎮',Shooter:'🔫',Sports:'⚽',Racing:'🏎️',Puzzle:'🧩',Horror:'💀',Fighting:'🥊',Simulation:'🌿',Other:'🎮'};
@@ -351,6 +393,18 @@ const SCORE_OPTIONS=[10,9,8,7,6,5,4,3,2,1];
 // ── State ─────────────────────────────────────────────────────────────────────
 let games=[],artCache={},fetchingArt=new Set(),descCache={},fetchingDesc=new Set();
 let tab='library',filterPlatform='all',filterStatus='all',filterGenre='all',filterRating='all',sortBy='added',searchQ='',yirYear=String(new Date().getFullYear());
+let loadError=null;
+// The tab and library filters you last used are remembered on this device
+const VIEW_KEYS=['tab','filterPlatform','filterStatus','filterGenre','filterRating','sortBy'];
+function saveView(){try{localStorage.setItem('lu_view',JSON.stringify({tab,filterPlatform,filterStatus,filterGenre,filterRating,sortBy}));}catch(e){}}
+function restoreView(){
+  try{
+    const v=JSON.parse(localStorage.getItem('lu_view')||'{}');
+    if(['library','queue','stats','rec'].includes(v.tab))tab=v.tab;
+    if(v.filterPlatform)filterPlatform=v.filterPlatform;if(v.filterStatus)filterStatus=v.filterStatus;
+    if(v.filterGenre)filterGenre=v.filterGenre;if(v.filterRating)filterRating=v.filterRating;if(v.sortBy)sortBy=v.sortBy;
+  }catch(e){}
+}
 let recFilterPlatform='all',recFilterGenre='all',recFilterSource='both',recResult=null,recNoMatch=false;
 let modalMode=null,editId=null,pendingGame={},pendingScore=0,pendingArtUrl='',pendingArtOpts=[],pendingSearchResults=[];
 
@@ -386,9 +440,18 @@ async function loadData(){
     const rows=await dbLoad();
     games=rows.map(fromRow);
     games.forEach(g=>{if(!g.artUrl&&artCache[g.title])g.artUrl=artCache[g.title];if(!g.summary&&descCache[g.title])g.summary=descCache[g.title];});
-  }catch(e){console.error('Failed to load:',e);games=[];}
+    loadError=null;
+  }catch(e){console.error('Failed to load:',e);games=[];loadError=String(e&&e.message||e);}
   document.getElementById('loading-overlay').style.display='none';
-  render();fetchAllMissingArt();
+  render();if(!loadError)fetchAllMissingArt();
+}
+function retryLoad(){document.getElementById('loading-overlay').style.display='';loadData();}
+// Shown instead of an empty library when the database can't be reached
+function renderLoadError(){
+  return`<div class="empty-state load-error"><div class="e-icon">⚠️</div>
+    <p>Couldn't load your library from the database. This doesn't mean your games are gone: the site just couldn't reach them.</p>
+    <p style="font-size:13px">If it keeps happening, open the Supabase dashboard and check that the project isn't paused.</p>
+    <button class="add-btn" onclick="retryLoad()">Try again</button></div>`;
 }
 
 async function fetchArt(title){
@@ -415,13 +478,17 @@ async function fetchSummary(title,id){
     const g=games.find(g=>g.title===title);
     if(g){g.summary=trimmed;try{await dbUpdate(g.id,{summary:trimmed});}catch(e){}}
     if(document.getElementById('detail-summary-'+id)) openDetailPanel(id);
-  }else if(!igdbDown){missCache['s:'+title]=Date.now();saveMiss();}
+  }else{
+    if(!igdbDown){missCache['s:'+title]=Date.now();saveMiss();}
+    // Nothing found: clear the "Loading summary…" line instead of leaving it up
+    const el=document.getElementById('detail-summary-'+id);if(el)el.innerHTML='';
+  }
   fetchingDesc.delete(title);
 }
 async function fetchAllMissingArt(){for(const g of games){if(!g.artUrl&&!artCache[g.title])await fetchArt(g.title);}}
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
-function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function platName(id){return PLATFORMS.find(p=>p.id===id)?.name||id;}
 function platShort(id){return PLATFORMS.find(p=>p.id===id)?.short||id;}
 function artBg(p){return{rp:'#1a0f0f',ps:'#0a0e1a',sw:'#1a0a0a',sx:'#0a1a0a',pc:'#0a1a18'}[p]||'#141418';}
@@ -456,7 +523,7 @@ function filteredGames(){
 }
 
 function switchTab(t){
-  tab=t;
+  tab=t;saveView();
   ['library','queue','stats','rec'].forEach(id=>{const el=document.getElementById('tab-'+id);if(el)el.className='tab-btn'+(t===id?' active':'');});
   render();
 }
@@ -466,7 +533,7 @@ function setFilter(type,val){
   else if(type==='genre')filterGenre=val;
   else if(type==='rating')filterRating=val;
   else if(type==='sort')sortBy=val;
-  render();
+  saveView();render();
 }
 function setSearch(v){
   searchQ=v;
@@ -529,8 +596,9 @@ function renderLibrary(){
       const showReplay=g.isReplay&&(g.status==='Playing'||g.status==='Completed');
       const showBeaten=g.timesBeaten>=2;
       const pcolor=PLATFORMS.find(p=>p.id===g.platform)?.color||'#5b8dee';
-      return`<div class="game-card" style="--pcolor:${pcolor}" onclick="openDetailPanel('${g.id}')">        <div class="game-art" style="background:${artBg(g.platform)}">
-          <span class="plat-dot dot-${g.platform}"></span>
+      return`<div class="game-card" style="--pcolor:${pcolor}" tabindex="0" role="button" aria-label="${escH(g.title)}" onclick="openDetailPanel('${g.id}')" onkeydown="cardKey(event,'${g.id}')">
+        <div class="game-art" style="background:${artBg(g.platform)}">
+          ${platChip(g.platform)}
           ${art?`<img src="${escH(art)}" alt="${escH(g.title)}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'">`:'' }
           <div class="game-art-emoji" style="${art?'display:none':''}">${emoji}</div>
           ${fetching?`<div class="art-loading-bar"></div>`:''}
@@ -545,7 +613,7 @@ function renderLibrary(){
             ${g.stars>0?`<span class="game-score" style="color:${scoreColor(g.stars)}">${g.stars} — ${SCORE_LABELS[g.stars]||''}</span>`:''}
           </div>
           ${showBeaten?`<div class="beaten-badge">🏆 ${g.timesBeaten}x beaten</div>`:''}
-          ${g.yearCompleted?`<div style="font-size:10px;color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:600;margin-top:2px">✓ ${g.yearCompleted}</div>`:''}
+          ${g.yearCompleted?(g.status==='Did Not Finish'?`<div class="done-year dnf">✕ Dropped ${escH(g.yearCompleted)}</div>`:`<div class="done-year">✓ ${escH(g.yearCompleted)}</div>`):''}
         </div>
       </div>`;
     }).join('')}</div>`;
@@ -562,7 +630,9 @@ function renderStats(){
   const wishlist=games.filter(g=>g.status==='Wishlist').length;
   const rated=games.filter(g=>g.stars>0);
   const avg=rated.length?(rated.reduce((a,g)=>a+g.stars,0)/rated.length).toFixed(1):0;
-  const compRate=total?Math.round(completed/total*100):0;
+  // Wishlist games aren't owned or started yet, so they don't count against the completion rate
+  const owned=total-wishlist;
+  const compRate=owned?Math.round(completed/owned*100):0;
   const statuses=[
     {label:'Completed',count:completed,color:'#4ade80'},{label:'Playing',count:playing,color:'#fbbf24'},
     {label:'Backlog',count:backlog,color:'#8b90a8'},{label:'Wishlist',count:wishlist,color:'#5b8dee'},
@@ -576,35 +646,45 @@ function renderStats(){
   rated.forEach(g=>{if(ratingCounts[g.stars]!==undefined)ratingCounts[g.stars]++;});
   const maxRating=Math.max(...Object.values(ratingCounts),1);
 
+  // "Year completed" doubles as the year a Did Not Finish game was dropped
   const completedGames=games.filter(g=>g.status==='Completed'&&g.yearCompleted);
-  const years=[...new Set(completedGames.map(g=>g.yearCompleted))].sort((a,b)=>b-a);
+  const dnfGames=games.filter(g=>g.status==='Did Not Finish'&&g.yearCompleted);
+  const undatedDnf=games.filter(g=>g.status==='Did Not Finish'&&!g.yearCompleted).length;
+  const years=[...new Set([...completedGames,...dnfGames].map(g=>g.yearCompleted).concat(yirYear))].sort((a,b)=>b-a);
   const yirGames=completedGames.filter(g=>g.yearCompleted===yirYear);
-  const yearOptions=years.length?years.map(y=>`<option value="${y}"${y===yirYear?' selected':''}>${y}</option>`).join(''):`<option value="${yirYear}">${yirYear}</option>`;
+  const yirDnf=dnfGames.filter(g=>g.yearCompleted===yirYear);
+  const yearOptions=years.map(y=>`<option value="${escH(y)}"${y===yirYear?' selected':''}>${escH(y)}</option>`).join('');
 
   function barRow(label,count,max,color){
     const pct=max>0?Math.round(count/max*100):0;
     return`<div class="bar-row"><div class="bar-label">${escH(label)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div><div class="bar-count">${count}</div></div>`;
   }
 
+  function yirCard(g,dnf){
+    const art=g.artUrl||artCache[g.title];const emoji=GENRE_EMOJI[g.genre]||'🎮';
+    return`<div class="yir-card${dnf?' dnf':''}" tabindex="0" role="button" aria-label="${escH(g.title)}" onclick="openDetailPanel('${g.id}')" onkeydown="cardKey(event,'${g.id}')">
+      <div class="yir-art">${platChip(g.platform,'icon')}${art?`<img src="${escH(art)}" alt="" loading="lazy">`:`<div class="yir-art-emoji">${emoji}</div>`}</div>
+      <div class="yir-info">
+        <div class="yir-game-title">${escH(g.title)}</div>
+        ${g.stars>0?`<div class="yir-score" style="color:${scoreColor(g.stars)}">${g.stars} — ${SCORE_LABELS[g.stars]||''}</div>`:''}
+        ${g.isReplay?`<div class="yir-replay-tag">↩ Replay</div>`:''}
+      </div>
+    </div>`;
+  }
   const yirSection=yirGames.length===0
-    ?`<div class="yir-empty">No games completed in ${yirYear} yet!</div>`
-    :`<div class="yir-grid">${yirGames.map(g=>{
-        const art=g.artUrl||artCache[g.title];const emoji=GENRE_EMOJI[g.genre]||'🎮';
-        return`<div class="yir-card">
-          <div class="yir-art">${art?`<img src="${escH(art)}" alt="">`:`<div class="yir-art-emoji">${emoji}</div>`}</div>
-          <div class="yir-info">
-            <div class="yir-game-title">${escH(g.title)}</div>
-            ${g.stars>0?`<div class="yir-score" style="color:${scoreColor(g.stars)}">${g.stars} — ${SCORE_LABELS[g.stars]||''}</div>`:''}
-            ${g.isReplay?`<div class="yir-replay-tag">↩ Replay</div>`:''}
-          </div>
-        </div>`;
-      }).join('')}</div>`;
+    ?`<div class="yir-empty">No games completed in ${escH(yirYear)} yet!</div>`
+    :`<div class="yir-grid">${yirGames.map(g=>yirCard(g,false)).join('')}</div>`;
+  const dnfNote=undatedDnf?`<div class="yir-note">${undatedDnf} Did Not Finish game${undatedDnf!==1?'s have':' has'} no year yet. Edit ${undatedDnf!==1?'them':'it'} and fill in “Year completed / dropped” to show up here.</div>`:'';
+  const dnfSection=`<div class="yir-sub"><span class="yir-sub-title dnf">✕ Did Not Finish</span><span class="yir-count">${yirDnf.length} game${yirDnf.length!==1?'s':''} dropped</span></div>
+    ${yirDnf.length?`<div class="yir-grid">${yirDnf.map(g=>yirCard(g,true)).join('')}</div>`:`<div class="yir-empty" style="padding:6px 0">Nothing dropped in ${escH(yirYear)}.</div>`}
+    ${dnfNote}`;
+  const lastBackup=localStorage.getItem('lu_backup_at');
 
   return`<div style="max-width:900px">
     <div class="stats-row" style="margin-bottom:20px">
       <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-lbl">Total games</div></div>
-      <div class="stat-card"><div class="stat-num">${compRate}%</div><div class="stat-lbl">Completion rate</div></div>
-      <div class="stat-card"><div class="stat-num">${backlog+wishlist}</div><div class="stat-lbl">Backlog size</div></div>
+      <div class="stat-card"><div class="stat-num">${compRate}%</div><div class="stat-lbl" title="Completed games out of everything except your wishlist">Completion rate</div></div>
+      <div class="stat-card"><div class="stat-num">${backlog+wishlist}</div><div class="stat-lbl">Backlog + wishlist</div></div>
       <div class="stat-card"><div class="stat-num">${avg||'—'}</div><div class="stat-lbl">Avg rating</div></div>
     </div>
     <div class="dash-grid">
@@ -616,10 +696,30 @@ function renderStats(){
     <div class="yir-header">
       <div class="yir-title">🎮 Year in Review</div>
       <select class="year-sel" onchange="setYirYear(this.value)">${yearOptions}</select>
-      <span class="yir-count">${yirGames.length} game${yirGames.length!==1?'s':''} completed</span>
+      <span class="yir-count">${yirGames.length} completed · ${yirDnf.length} did not finish</span>
     </div>
+    <div class="yir-sub" style="margin-top:0"><span class="yir-sub-title">✓ Completed</span></div>
     ${yirSection}
+    ${dnfSection}
+    <div class="dash-card data-card">
+      <div><h3>Your data</h3><p>Download a copy of your whole library to keep somewhere safe.${lastBackup?` Last backup ${new Date(lastBackup).toLocaleDateString()}.`:' No backup downloaded yet.'}</p></div>
+      <button class="add-btn" onclick="exportBackup()">⬇ Download backup</button>
+    </div>
   </div>`;
+}
+
+// Saves every game, with all its fields, as a JSON file
+function exportBackup(){
+  const data={app:'LEVELUP',exported:new Date().toISOString(),count:games.length,games:games.map(toRow)};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`levelup-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  try{localStorage.setItem('lu_backup_at',new Date().toISOString());}catch(e){}
+  showSync('saved',`Backup of ${games.length} games downloaded ✓`);
+  render();
 }
 
 function renderRecommend(){
@@ -711,7 +811,7 @@ function openDetailPanel(id){
         <div class="detail-body">
           <div class="detail-title">${escH(g.title)}</div>
           <div class="detail-chips">
-            <span class="detail-chip">${escH(plat?plat.name:g.platform)}</span>
+            ${platChip(g.platform,'full')}
             <span class="game-badge badge-${statusSlug(g.status)}" style="position:static;font-size:11px">${g.status}</span>
             ${g.isReplay?`<span class="detail-chip-replay">↩ Replay</span>`:''}
             ${g.onBacklog?`<span class="detail-chip">↻ On backlog</span>`:''}
@@ -721,9 +821,9 @@ function openDetailPanel(id){
           </div>
           ${g.stars>0?`<div class="detail-score" style="color:${scoreColor(g.stars)}">${g.stars}/10 — ${SCORE_LABELS[g.stars]||''}</div>`:''}
           ${g.timesBeaten>=1?`<div class="detail-beaten">🏆 ${g.timesBeaten}x beaten</div>`:''}
-          ${g.yearCompleted?`<div class="detail-year">✓ Completed in ${escH(g.yearCompleted)}</div>`:''}
+          ${g.yearCompleted?(g.status==='Did Not Finish'?`<div class="detail-year" style="color:var(--fail)">✕ Dropped in ${escH(g.yearCompleted)}</div>`:`<div class="detail-year">✓ Completed in ${escH(g.yearCompleted)}</div>`):''}
           <div id="detail-summary-${g.id}">
-            ${g.summary?`<div class="detail-summary-label">About</div><div class="detail-summary-text">${escH(g.summary)}</div>`:`<div class="detail-summary-loading">Loading summary…</div>`}
+            ${g.summary?`<div class="detail-summary-label">About</div><div class="detail-summary-text">${escH(g.summary)}</div>`:(igdbDown||recentMiss('s:'+g.title)?'':`<div class="detail-summary-loading">Loading summary…</div>`)}
           </div>
           ${g.notes?`<div class="detail-desc">${escH(g.notes)}</div>`:''}
           <div class="detail-footer">
@@ -785,7 +885,7 @@ function renderModal(){
             <div style="margin-top:10px"><label>Release year</label>
               <input type="text" id="f-year" value="${escH(pendingGame.releaseYear||'')}" placeholder="e.g. 2022" maxlength="4">
             </div>
-            <div style="margin-top:10px"><label>Year completed</label>
+            <div style="margin-top:10px"><label>Year completed / dropped</label>
               <input type="text" id="f-year-completed" value="${escH(pendingGame.yearCompleted||'')}" placeholder="e.g. 2025" maxlength="4">
             </div>
           </div>
@@ -830,6 +930,11 @@ function handleStatusChange(val){
     const replay=document.getElementById('f-replay')?.checked||pendingGame.isReplay;
     // fill if empty, or refresh to this year when finishing a replay
     if(el&&(!el.value||(replay&&pendingGame.status!=='Completed')))el.value=String(new Date().getFullYear());
+  }
+  // Dropping a game records this year so it shows under Did Not Finish in Year in Review
+  if(val==='Did Not Finish'){
+    const el=document.getElementById('f-year-completed');
+    if(el&&!el.value)el.value=String(new Date().getFullYear());
   }}
 function toggleReplay(){const cb=document.getElementById('f-replay');if(cb)pendingGame.isReplay=cb.checked;}
 
@@ -868,7 +973,7 @@ function mapRAWGGenre(rawgGenres){
 function renderArtResults(){
   const el=document.getElementById('art-results');if(!el)return;
   if(!pendingArtOpts.length){el.innerHTML='';return;}
-  el.innerHTML=pendingArtOpts.map(a=>`<img class="art-thumb${pendingArtUrl===a.url?' selected':''}" src="${escH(a.url)}" title="${escH(a.name)}" onclick="selectArt('${escH(a.url)}')">`).join('');
+  el.innerHTML=pendingArtOpts.map((a,i)=>`<img class="art-thumb${pendingArtUrl===a.url?' selected':''}" src="${escH(a.url)}" title="${escH(a.name)}" alt="${escH(a.name)}" onclick="selectArt(pendingArtOpts[${i}].url)">`).join('');
 }
 function selectArt(url){
   pendingArtUrl=url;
@@ -1039,12 +1144,20 @@ function renderQueue(){
 
 function render(){
   const mc=document.getElementById('main-content');if(!mc)return;
+  if(loadError){mc.innerHTML=renderLoadError();return;}
   if(tab==='library')mc.innerHTML=renderLibrary();
   else if(tab==='queue')mc.innerHTML=renderQueue();
   else if(tab==='stats')mc.innerHTML=renderStats();
   else mc.innerHTML=renderRecommend();
 }
 
+// Esc closes any open popup
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modal-layer').innerHTML)closeModal();});
+// Enter or Space opens a focused card
+function cardKey(e,id){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetailPanel(id);}}
+
+restoreView();
+['library','queue','stats','rec'].forEach(id=>{const el=document.getElementById('tab-'+id);if(el)el.className='tab-btn'+(tab===id?' active':'');});
 loadData();
 </script>
 </body>
